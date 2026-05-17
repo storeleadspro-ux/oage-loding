@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timber & Soul | نجارة أثاث خشبي مخصص - أديلايد، أستراليا</title>
+    
+    <!-- خطوط Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ============================================================
+           متغيرات الألوان والتصميم
+           ألوان دافئة تعكس الخشب والحرفية
+        ============================================================ */
+        :root {
+            --color-primary: #8B5E3C;       /* بني خشبي دافئ */
+            --color-primary-dark: #6B4226;  /* بني داكن */
+            --color-primary-light: #C19A6B; /* بني فاتح */
+            --color-secondary: #2C1810;   /* بني شوكولاتة */
+            --color-accent: #D4A574;        /* لون مميز ذهبي-بني */
+            --color-cream: #FDF8F3;         /* كريمي فاتح */
+            --color-warm-white: #FAF6F1;    /* أبيض دافئ */
+            --color-text: #3D2B1F;          /* نص داكن */
+            --color-text-light: #6B5B4F;    /* نص فاتح */
+            --color-border: #E8DDD0;        /* حدود خفيفة */
+            --font-arabic: 'Noto Sans Arabic', sans-serif;
+            --font-display: 'Cormorant Garamond', serif;
+            --shadow-soft: 0 4px 20px rgba(139, 94, 60, 0.1);
+            --shadow-medium: 0 8px 30px rgba(44, 24, 16, 0.15);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ============================================================
+           إعادة تعيين الأساسيات
+        ============================================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-arabic);
+            background-color: var(--color-warm-white);
+            color: var(--color-text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ============================================================
+           شريط التنقل (Header / Navbar)
+        ============================================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(253, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-soft);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* الشعار والاسم */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--color-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 10px rgba(139, 94, 60, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-name {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            letter-spacing: 1px;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: var(--color-text-light);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* روابط التنقل */
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text);
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* زر القائمة للجوال */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* ============================================================
+           قسم الهيرو (Hero Section)
+        ============================================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(
+                135deg,
+                rgba(44, 24, 16, 0.85) 0%,
+                rgba(107, 66, 38, 0.8) 50%,
+                rgba(139, 94, 60, 0.75) 100%
+            ), url('https://images.unsplash.com/photo-1588854337221-4cf9fa96059c?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 165, 116, 0.2);
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            color: var(--color-cream);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-title span {
+            color: var(--color-accent);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(253, 248, 243, 0.9);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: var(--font-arabic);
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 94, 60, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 94, 60, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-cream);
+            border: 2px solid rgba(253, 248, 243, 0.5);
+        }
+
+        .btn-outline:hover {
+            background: rgba(253, 248, 243, 0.1);
+            border-color: var(--color-cream);
+        }
+
+        /* تأثير التمرير للأسفل */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            color: var(--color-accent);
+            font-size: 1.5rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ============================================================
+           الأقسام العامة
+        ============================================================ */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--color-primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--color-text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ============================================================
+           قسم خدماتنا (Services)
+        ============================================================ */
+        .services-section {
+            background: var(--color-cream);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border: 1px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--color-primary);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--color-warm-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--color-primary);
+            border: 2px solid var(--color-border);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .service-desc {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* ============================================================
+           قسم معرض الأعمال (Portfolio Gallery)
+        ============================================================ */
+        .portfolio-section {
+            background: var(--color-warm-white);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(44, 24, 16, 0.9) 0%,
+                rgba(44, 24, 16, 0.4) 50%,
+                transparent 100%
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-category {
+            color: var(--color-accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .portfolio-item.featured {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        /* ============================================================
+           قسم آراء العملاء (Testimonials)
+        ============================================================ */
+        .testimonials-section {
+            background: var(--color-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .testimonials-section .section-title,
+        .testimonials-section .section-desc {
+            color: var(--color-cream);
+        }
+
+        .testimonials-section .section-label {
+            color: var(--color-accent);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-stars {
+            color: #FFD700;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-text {
+            color: rgba(253, 248, 243, 0.9);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-info h4 {
+            color: var(--color-cream);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .testimonial-info span {
+            color: var(--color-accent);
+            font-size: 0.8rem;
+        }
+
+        /* ============================================================
+           قسم نموذج الاتصال (Contact Form)
+        ============================================================ */
+        .contact-section {
+            background: var(--color-cream);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-item div strong {
+            display: block;
+            color: var(--color-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item div span {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* نموذج الاتصال */
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--color-border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--color-border);
+            border-radius: 10px;
+            font-family: var(--font-arabic);
+            font-size: 1rem;
+            color: var(--color-text);
+            background: var(--color-warm-white);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(139, 94, 60, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: var(--font-arabic);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .form-submit:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 94, 60, 0.4);
+        }
+
+        /* ============================================================
+           الفوتر (Footer)
+        ============================================================ */
+        .footer {
+            background: var(--color-secondary);
+            color: var(--color-cream);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo-name {
+            color: var(--color-cream);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: rgba(253, 248, 243, 0.7);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-cream);
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            color: var(--color-accent);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column ul li a {
+            color: rgba(253, 248, 243, 0.7);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--color-accent);
+            padding-right: 0.5rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: rgba(253, 248, 243, 0.5);
+            font-size: 0.85rem;
+        }
+
+        /* ============================================================
+           تأثيرات الظهور عند التمرير (Scroll Animations)
+        ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+           التصميم المتجاوب (Responsive Design)
+        ============================================================ */
+        @media (max-width: 992px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .portfolio-item.featured {
+                grid-column: span 2;
+                grid-row: span 1;
+                aspect-ratio: 16/9;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--color-cream);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--color-border);
+                box-shadow: var(--shadow-medium);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-item.featured {
+                grid-column: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         شريط التنقل الثابت (Sticky Navbar)
+         يحتوي على الشعار وروابط التنقل
+    ============================================================ -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">Timber & Soul</span>
+                    <span class="logo-tagline">نجارة أثاث خشبي مخصص</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#portfolio">معرض الأعمال</a></li>
+                    <li><a href="#testimonials">آراء العملاء</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         قسم الهيرو (Hero Section)
+         الصفحة الافتتاحية مع عنوان جذاب وخلفية من Unsplash
+    ============================================================ -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">أديلايد، أستراليا</div>
+            <h1 class="hero-title">
+                نحتفل بجمال الخشب<br>
+                <span>في كل قطعة أثاث</span>
+            </h1>
+            <p class="hero-subtitle">
+                نصنع أثاثًا خشبيًا مخصصًا يجمع بين الحرفية الأصيلة والتصميم العصري. 
+                كل قطعة تحكي قصة، وكل تفصيل يعكس شغفنا بالخشب.
+            </p>
+            <div class="hero-buttons">
+                <a href="#portfolio" class="btn btn-primary">
+                    <i class="fas fa-images"></i>
+                    استعرض أعمالنا
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i>
+                    اطلب استفسارك
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         قسم خدماتنا (Services Section)
+         ثلاث خدمات رئيسية مع أيقونات
+    ============================================================ -->
+    <section class="section services-section" id="services">
+        <div class="section-header reveal">
+            <span class="section-label">ما نقدمه</span>
+            <h2 class="section-title">خدماتنا المتميزة</h2>
+            <p class="section-desc">
+                نقدم مجموعة متكاملة من خدمات النجارة الخشبية بأعلى معايير الجودة والحرفية
+            </p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- خدمة 1: تصميم وتصنيع الأثاث المخصص -->
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <i class="fas fa-drafting-compass"></i>
+                </div>
+                <h3 class="service-title">تصميم وتصنيع مخصص</h3>
+                <p class="service-desc">
+                    نحول رؤيتك إلى واقع ملموس. بدءًا من الرسم الأولي وحتى اللمسة الأخيرة، 
+                    نصمم ونصنع أثاثًا فريدًا يناسب مساحتك وأسلوبك تمامًا. 
+                    نستخدم أفضل أنواع الخشب المحلي والمستورد لضمان المتانة والجمال.
+                </p>
+            </div>
+            
+            <!-- خدمة 2: ترميم وإعادة تجديد الأثاث -->
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3 class="service-title">ترميم وإعادة التجديد</h3>
+                <p class="service-desc">
+                    نعيد الحياة إلى قطع الأثاث القديمة والموروثة. بخبرتنا في تقنيات الترميم التقليدية 
+                    والحديثة، نحافظ على القيمة العاطفية للقطع مع إضفاء لمسة عصرية. 
+                    من إصلاح الهيكل إلى إعادة الطلاء والتشطيب.
+                </p>
+            </div>
+            
+            <!-- خدمة 3: استشارات تصميم الداخلية -->
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <i class="fas fa-couch"></i>
+                </div>
+                <h3 class="service-title">استشارات التصميم الداخلي</h3>
+                <p class="service-desc">
+                    نساعدك في اختيار الأثاث الخشبي المثالي لمنزلك أو مكتبك. 
+                    نقدم استشارات متخصصة في اختيار الأنواع المناسبة من الخشب، 
+                    الألوان، والتشطيبات التي تتناسب مع ديكورك وتلبي احتياجاتك اليومية.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         قسم معرض الأعمال (Portfolio Gallery)
+         6 صور مع تأثيرات hover وترتيب شبكي
+    ============================================================ -->
+    <section class="section portfolio-section" id="portfolio">
+        <div class="section-header reveal">
+            <span class="section-label">أعمالنا</span>
+            <h2 class="section-title">معرض الأعمال</h2>
+            <p class="section-desc">
+                نفخر بكل قطعة نصنعها. إليكم بعض من أحدث مشاريعنا الخشبية المخصصة
+            </p>
+        </div>
+        
+        <div class="portfolio-grid">
+            <!-- صورة 1: طاولة طعام خشبية (مميزة - تأخذ مساحة أكبر) -->
+            <div class="portfolio-item featured reveal">
+                <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?q=80&w=1000&auto=format&fit=crop" 
+                     alt="طاولة طعام خشبية مصنوعة يدويًا من خشب البلوط الطبيعي">
+                <div class="portfolio-overlay">
+                    <span class="portfolio-category">طاولات الطعام</span>
+                    <h3 class="portfolio-title">طاولة طعام بلوط طبيعي</h3>
+                </div>
+            </div>
+            
+            <!-- صورة 2: خزانة كتب خشبية -->
+            <div class="portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?q=80&w=1000&auto=format&fit=crop" 
+                     alt="خزانة كتب خشبية عصرية بتصميم مفتوح">
+                <div class="portfolio-overlay">
+                    <span class="portfolio-category">التخزين والرفوف</span>
+                    <h3 class="portfolio-title">خزانة كتب عصرية</h3>
+                </div>
+            </div>
+            
+            <!-- صورة 3: سرير خشبي -->
+            <div class="portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1505693416388-b0346efee535?q=80&w=1000&auto=format&fit=crop" 
+                     alt="سرير خشبي بتصميم بسيط وأنيق">
+                <div class="portfolio-overlay">
+                    <span class="portfolio-category">غرف النوم</span>
+                    <h3 class="portfolio-title">سرير خشبي بتصميم نوردي</h3>
+                </div>
+            </div>
+            
+            <!-- صورة 4: طاولة قهوة -->
+            <div class="portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=1000&auto=format&fit=crop" 
+                     alt="طاولة قهوة خشبية بتصميم فريد">
+                <div class="portfolio-overlay">
+                    <span class="portfolio-category">غرف المعيشة</span>
+                    <h3 class="portfolio-title">طاولة قهوة بتصميم عصري</h3>
+                </div>
+            </div>
+            
+            <!-- صورة 5: مقاعد خشبية -->
+            <div class="portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1000&auto=format&fit=crop" 
+                     alt="مجموعة مقاعد خشبية مصنوعة يدويًا">
+                <div class="portfolio-overlay">
+                    <span class="portfolio-category">المقاعد والكراسي</span>
+                    <h3 class="portfolio-title">مجموعة مقاعد يدوية الصنع</h3>
+                </div>
+            </div>
+            
+            <!-- صورة 6: مكتب عمل -->
+            <div class="portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?q=80&w=1000&auto=format&fit=crop" 
+                     alt="مكتب عمل خشبي أنيق">
+                <div class="portfolio-overlay">
+                    <span class="portfolio-category">المكاتب</span>
+                    <h3 class="portfolio-title">مكتب عمل خشبي أنيق</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         قسم آراء العملاء (Testimonials)
+         3 تقييمات من عملاء حقيقيين
+    ============================================================ -->
+    <section class="section testimonials-section" id="testimonials">
+        <div class="section-header reveal">
+            <span class="section-label">شهادات العملاء</span>
+            <h2 class="section-title">آراء من يثقون بنا</h2>
+            <p class="section-desc">
+                نفخر بعلاقاتنا الطويلة الأمد مع عملائنا في أديلايد وما حولها
+            </p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <!-- تقييم 1 -->
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    "طلبت طاولة طعام مخصصة لمنزلي الجديد في نوروود، والنتيجة كانت مذهلة! 
+                    جودة الخشب الاستثنائية والاهتمام بأدق التفاصيل جعلت الطاولة محور حديث كل ضيف. 
+                    فريق Timber & Soul محترف جدًا وملتزم بالمواعيد."
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">س</div>
+                    <div class="testimonial-info">
+                        <h4>سارة ميتشل</h4>
+                        <span>نوروود، أديلايد</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- تقييم 2 -->
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    "قاموا بترميم خزانة كتب عائلية قديمة تعود لجدتي. كنت مترددًا في البداية، 
+                    لكن النتيجة فاقت توقعاتي. أعادوا إليها روحها الأصلية مع إضفاء لمسة عصرية. 
+                    شكرًا لكم على الحفاظ على ذكرياتنا!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">د</div>
+                    <div class="testimonial-info">
+                        <h4>ديفيد كارتر</h4>
+                        <span>غلينلغ، أديلايد</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- تقييم 3 -->
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">
+                    "صممنا مكتب عمل كامل لمكتبي في أونلي بارك. الاستشارات التصميمية كانت ممتازة، 
+                    والتنفيذ دقيق. الخشب المستخدم من أعلى جودة والتشطيب ناعم جدًا. 
+                    أنصح بهم بشدة لأي مشروع نجارة."
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">ل</div>
+                    <div class="testimonial-info">
+                        <h4>ليزا توماس</h4>
+                        <span>أونلي بارك، أديلايد</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         قسم نموذج الاتصال (Contact Form)
+         نموذج بسيط وجذاب مع معلومات التواصل
+    ============================================================ -->
+    <section class="section contact-section" id="contact">
+        <div class="section-header reveal">
+            <span class="section-label">تواصل معنا</span>
+            <h2 class="section-title">لنبدأ مشروعك القادم</h2>
+            <p class="section-desc">
+                نحن هنا للإجابة على استفساراتك ومساعدتك في تحويل أفكارك إلى قطع أثاث فريدة
+            </p>
+        </div>
+        
+        <div class="contact-wrapper">
+            <div class="contact-info reveal">
+                <h3>معلومات التواصل</h3>
+                <p>
+                    سواء كنت تبحث عن قطعة أثاث مخصصة، أو ترغب في ترميم قطعة قديمة، 
+                    أو تحتاج إلى استشارة تصميم، نحن هنا لمساعدتك.
+                </p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>العنوان</strong>
+                            <span>12 شارع النجار، أونلي بارك، أديلايد، SA 5061</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>الهاتف</strong>
+                            <span dir="ltr">+61 8 8234 5678</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>البريد الإلكتروني</strong>
+                            <span>hello@timberandsoul.com.au</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>ساعات العمل</strong>
+                            <span>الإثنين - الجمعة: 8:00 ص - 5:00 م | السبت: 9:00 ص - 2:00 م</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <form class="contact-form reveal" id="contactForm">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" name="name" placeholder="أدخل اسمك الكامل" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" name="phone" placeholder="04XX XXX XXX" dir="ltr">
+                </div>
+                
+                <div class="form-group">
+                    <label for="service">نوع الخدمة</label>
+                    <select id="service" name="service" required>
+                        <option value="" disabled selected>اختر نوع الخدمة</option>
+                        <option value="custom">تصميم وتصنيع مخصص</option>
+                        <option value="restoration">ترميم وإعادة تجديد</option>
+                        <option value="consultation">استشارات تصميم داخلي</option>
+                        <option value="other">أخرى</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">تفاصيل المشروع</label>
+                    <textarea id="message" name="message" placeholder="صف لنا مشروعك، نوع الخشب المفضل، المقاسات، والأيام المثلى للتواصل..." required></textarea>
+                </div>
+                
+                <button type="submit" class="form-submit">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال الاستفسار
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         الفوتر المتكامل (Footer)
+         يحتوي على معلومات الشركة، روابط سريعة، وحقوق النشر
+    ============================================================ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <div class="logo-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-name">Timber & Soul</span>
+                        </div>
+                    </div>
+                    <p>
+                        نجارة أثاث خشبي مخصص في قلب أديلايد. نصنع قطعًا فريدة تجمع بين 
+                        الحرفية الأصيلة والتصميم العصري، باستخدام أفضل أنواع الخشب المحلي والمستورد.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="بينتريست"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#portfolio">معرض الأعمال</a></li>
+                        <li><a href="#testimonials">آراء العملاء</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#">تصميم مخصص</a></li>
+                        <li><a href="#">ترميم الأثاث</a></li>
+                        <li><a href="#">استشارات التصميم</a></li>
+                        <li><a href="#">ورش العمل</a></li>
+                        <li><a href="#">صيانة الأثاث</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li><a href="tel:+61882345678">+61 8 8234 5678</a></li>
+                        <li><a href="mailto:hello@timberandsoul.com.au">hello@timberandsoul.com.au</a></li>
+                        <li><a href="#">12 شارع النجار، أونلي بارك</a></li>
+                        <li><a href="#">أديلايد، SA 5061</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 Timber & Soul. جميع الحقوق محفوظة.</p>
+                <p>صنع بشغف في أديلايد، أستراليا</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         JavaScript
+         التفاعلات والوظائف الديناميكية
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // 1. تأثير شريط التنقل عند التمرير
+        // يضيف/يحذف class "scrolled" عند التمرير
+        // ============================================================
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================================
+        // 2. قائمة التنقل للجوال (Hamburger Menu)
+        // تبديل عرض/إخفاء الروابط عند الضغط على أيقونة القائمة
+        // ============================================================
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // تغيير الأيقونة بين Bars و X
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // إغلاق القائمة عند الضغط على أي رابط
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').classList.remove('fa-times');
+                menuToggle.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // ============================================================
+        // 3. تأثير الظهور عند التمرير (Scroll Reveal Animation)
+        // يظهر العناصر تدريجيًا عند دخولها في منطقة العرض
+        // ============================================================
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // إيقاف المراقبة بعد الظهور لمرة واحدة
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,    // يبدأ التأثير عند ظهور 10% من العنصر
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ============================================================
+        // 4. التمرير السلس (Smooth Scroll)
+        // يضمن تجربة تمرير ناعمة عند الضغط على روابط التنقل
+        // ============================================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefaul
